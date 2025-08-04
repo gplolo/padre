@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <style>
+      body {
+        background-color: #171717;
+        color: #e6e6e6;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      header, footer {
+        background-color: #222;
+        padding: 10px 20px;
+        text-align: center;
+      }
+      header h1, footer p {
+        margin: 0;
+      }
+      main {
+        padding: 20px;
+        text-align: center;
+      }
+      button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #45a049;
+      }
+    </style>
+    <meta name="theme-color" content="#171717">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="title" content="Padre | Your Edge in Memecoin Trading">
+    <meta name="description" content="The fastest and most reliable memecoin trading terminal. Available on Solana, Ethereum, BNB & Base.">
+    <title class="notranslate">Padre | Your Edge in Memecoin Trading</title>
+    <script type="module" crossorigin="" src="js/index-C7KbnHab.js"></script>
+    <link rel="stylesheet" crossorigin="" href="css/vendor-CpwCPcXK.css">
+    <link rel="stylesheet" crossorigin="" href="css/index-CZqNduHb.css">
+  </head>
+  <body>
+    <header>
+      <h1>Padre Trading Terminal</h1>
+    </header>
+    <main>
+      <h2>Welcome to Padre</h2>
+      <p>Connect your wallet to start trading memecoins.</p>
+      <button id="connect-wallet">Connect Wallet</button>
+    </main>
+    <footer>
+      <p>&copy; 2025 Padre Trading Terminal. All rights reserved.</p>
+    </footer>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.js"></script>
+    <script>
+      document.getElementById('connect-wallet').addEventListener('click', async () => {
+        if (window.solana && window.solana.isPhantom) {
+          try {
+            await window.solana.connect();
+            alert('Wallet connected successfully!');
+          } catch (err) {
+            console.error('Error connecting to wallet:', err);
+          }
+        } else {
+          alert('Phantom Wallet not found. Please install it to continue.');
+        }
+      });
+    </script>
+  </body>
+</html>
